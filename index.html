@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Library Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cloud Library Management System</h1>
+        <p class="subtitle">ITS 2130 - Enterprise Cloud Architecture Final Project</p>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showTab('members')">Members</button>
+        <button class="nav-btn" onclick="showTab('books')">Books</button>
+        <button class="nav-btn" onclick="showTab('borrowings')">Borrowings</button>
+    </nav>
+
+    <!-- ==================== MEMBERS TAB ==================== -->
+    <section id="members-tab" class="tab-content active">
+        <h2>Library Members</h2>
+        <div class="form-card">
+            <h3 id="member-form-title">Add New Member</h3>
+            <input type="hidden" id="member-id">
+            <input type="text" id="member-name" placeholder="Full Name" required>
+            <input type="email" id="member-email" placeholder="Email" required>
+            <input type="text" id="member-phone" placeholder="Phone">
+            <input type="text" id="member-address" placeholder="Address">
+            <div class="btn-group">
+                <button onclick="saveMember()">Save Member</button>
+                <button class="btn-secondary" onclick="clearMemberForm()">Clear</button>
+            </div>
+        </div>
+        <div id="members-list" class="data-list">
+            <p class="loading">Loading members...</p>
+        </div>
+    </section>
+
+    <!-- ==================== BOOKS TAB ==================== -->
+    <section id="books-tab" class="tab-content">
+        <h2>Books Catalog</h2>
+        <div class="form-card">
+            <h3 id="book-form-title">Add New Book</h3>
+            <input type="hidden" id="book-id">
+            <input type="text" id="book-title" placeholder="Book Title" required>
+            <input type="text" id="book-author" placeholder="Author" required>
+            <input type="text" id="book-isbn" placeholder="ISBN">
+            <input type="text" id="book-category" placeholder="Category (e.g. Fiction, Science)">
+            <input type="number" id="book-quantity" placeholder="Quantity" value="1" min="0">
+            <div class="btn-group">
+                <button onclick="saveBook()">Save Book</button>
+                <button class="btn-secondary" onclick="clearBookForm()">Clear</button>
+            </div>
+        </div>
+
+        <!-- Cover image upload (shown after book is created) -->
+        <div id="cover-upload-section" class="form-card" style="display:none;">
+            <h3>Upload Book Cover Image</h3>
+            <p id="cover-upload-book-name"></p>
+            <input type="file" id="cover-file" accept="image/*">
+            <button onclick="uploadCover()">Upload Cover</button>
+        </div>
+
+        <div id="books-list" class="data-list">
+            <p class="loading">Loading books...</p>
+        </div>
+    </section>
+
+    <!-- ==================== BORROWINGS TAB ==================== -->
+    <section id="borrowings-tab" class="tab-content">
+        <h2>Borrowing Records</h2>
+        <div class="form-card">
+            <h3>Borrow a Book</h3>
+            <select id="borrow-member">
+                <option value="">-- Select Member --</option>
+            </select>
+            <select id="borrow-book">
+                <option value="">-- Select Book --</option>
+            </select>
+            <button onclick="borrowBook()">Borrow Book</button>
+        </div>
+        <div id="borrowings-list" class="data-list">
+            <p class="loading">Loading borrowings...</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Cloud Library &copy; 2026 | All backend services consumed through API Gateway</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
